@@ -39,14 +39,21 @@
     <button onclick="sayHello()">စမ်းကြည့်ရန်</button>
   </div>
 
-  <script>
-    const tg = window.Telegram.WebApp;
-    tg.ready();
-    tg.expand();
+    <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
 
     function sayHello() {
-      tg.showAlert("Mini App အလုပ်လုပ်နေပါပြီ။");
+      const msg = "Mini App အလုပ်လုပ်နေပါပြီ။";
+      if (tg && typeof tg.showPopup === "function" && tg.platform !== "unknown") {
+        try {
+          tg.showAlert(msg);
+          return;
+        } catch (e) {}
+      }
+      alert(msg);
     }
   </script>
-</body>
-</html>
